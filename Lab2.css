@@ -1,0 +1,141 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 40px auto;
+  max-width: 500px;
+  background: #fafafa;
+  padding: 0 16px; 
+}
+
+h1 {
+  text-align: center;
+}
+
+#search {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  padding: 8px;
+  margin: 5px 0;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+.controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 15px;
+  flex-wrap: nowrap;
+  width: 100%;
+}
+
+#new-task, #task-date {
+  flex: 1 1 0;
+  padding: 8px;
+  font-size: 16px;
+  min-width: 0; 
+}
+
+@media (max-width: 480px) {
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  #add-btn {
+    width: 100%;
+  }
+}
+
+#add-btn {
+  padding: 8px 12px;
+  font-size: 16px;
+  background-color: #3498db;
+  color: white;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  flex: 0 0 auto; 
+}
+
+#add-btn:hover {
+  background-color: #2980b9;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+}
+
+li {
+  background: #fff;
+  border: 1px solid #ccc;
+  margin-bottom: 8px;
+  padding: 10px;
+  border-radius: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+li:hover {
+  background: #f3f3f3;
+}
+
+.task-text {
+  flex: 2;
+}
+
+.task-date {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin: 0 10px;
+  font-size: 14px;
+  color: #555;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: #e74c3c;
+  color: white;
+  border-radius: 4px;
+  padding: 5px 8px;
+}
+
+button:hover {
+  background: #c0392b;
+}
+
+span {
+  background-color: yellow;
+}
+
+li.editing {
+  display: flex;
+  gap: 5px;
+}
+
+li.editing input[type="text"],
+li.editing input[type="datetime-local"] {
+  flex: 1;
+  padding: 6px;
+  font-size: 16px;
+}
+
+li.editing button {
+  flex: 0;
+}
+
