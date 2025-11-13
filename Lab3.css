@@ -1,0 +1,248 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+:root {
+  --primary-color: #2b6cb0;
+  --accent-color: #3182ce;
+  --success-color: #38a169;
+  --background-color: #f7fafc;
+  --board-color: #ffffff;
+  --shadow-color: rgba(0, 0, 0, 0.1);
+  --border-radius: 0;
+  --text-color: #2d3748;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+  margin: 0;
+  padding: 20px;
+  background: var(--background-color);
+  color: var(--text-color);
+  min-height: 100vh;
+}
+
+button, #map, #originalBoard, #mixedBoard, #targetBoard, .piece, .cell {
+  border-radius: 0 !important;
+}
+
+h1 {
+  font-size: 2.2em;
+  margin: 20px 0;
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+h2 {
+  font-size: 1.2em;
+  color: var(--text-color);
+  margin: 10px 0;
+  font-weight: 500;
+  position: relative;
+  display: inline-block;
+}
+
+h2::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 2px;
+  background: var(--accent-color);
+  border-radius: 0;
+}
+
+#map {
+  height: 400px;
+  width: 400px;
+  margin: 20px auto;
+  border-radius: var(--border-radius);
+  box-shadow: 0 5px 15px var(--shadow-color);
+  overflow: hidden;
+}
+
+.buttons {
+  margin: 20px 0;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 1em;
+  font-family: 'Poppins', sans-serif;
+  border: none;
+  background-color: var(--primary-color);
+  color: white;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 3px 10px var(--shadow-color);
+}
+
+button:hover {
+  background-color: var(--accent-color);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px var(--shadow-color);
+}
+
+#puzzleArea {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 30px;
+  margin: 30px auto;
+  flex-wrap: wrap;
+  max-width: 1300px;
+  padding: 0 20px;
+}
+
+.puzzle-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+#originalBoard, #mixedBoard, #targetBoard {
+  width: 400px;
+  height: 400px;
+  background: var(--board-color);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  border-radius: var(--border-radius);
+  box-shadow: 0 5px 15px var(--shadow-color);
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+  gap: 0;
+}
+
+#originalBoard {
+  position: relative;
+  display: block;
+}
+
+#originalBoard canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.piece {
+  width: 100px;
+  height: 100px;
+  background-size: 400px 400px;
+  cursor: grab;
+  transition: all 0.3s ease;
+  user-select: none;
+  background-color: white;
+}
+
+.piece:hover {
+  transform: scale(1.02);
+  z-index: 2;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+#originalBoard .piece:hover {
+  transform: none !important;
+  box-shadow: none !important;
+  z-index: 1 !important;
+}
+
+.piece.dragging {
+  opacity: 0.9;
+  cursor: grabbing;
+  transform: scale(1.05);
+  z-index: 1000;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.cell {
+  width: 100px;
+  height: 100px;
+  background: white;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.cell.drag-hover {
+  background: rgba(0, 0, 0, 0.02);
+  box-shadow: none;
+  transform: none;
+}
+
+#targetBoard .cell {
+  position: relative;
+}
+
+#targetBoard .piece {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  box-shadow: none;
+}
+
+#targetBoard .piece:hover {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Visual indicator for correctly placed pieces */
+.piece.correct {
+  box-shadow: inset 0 0 12px rgba(56,161,105,0.25);
+  outline: 3px solid rgba(56,161,105,0.18);
+}
+
+@media (max-width: 1300px) {
+  #puzzleArea {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: 10px;
+  }
+
+  #map,
+  #originalBoard, 
+  #mixedBoard, 
+  #targetBoard {
+    width: 320px;
+    height: 320px;
+  }
+
+  .piece, .cell {
+    width: 80px;
+    height: 80px;
+  }
+
+  .piece {
+    background-size: 320px 320px;
+  }
+
+  h1 {
+    font-size: 1.8em;
+  }
+
+  h2 {
+    font-size: 1.1em;
+  }
+
+  #puzzleArea {
+    gap: 15px;
+    padding: 0 10px;
+  }
+}
+

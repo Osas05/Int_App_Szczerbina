@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mapa – Puzzle</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="Lab3.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+  <h1>Mapa – Puzzle</h1>
+  <div id="map"></div>
+  <div class="buttons">
+    <button id="locBtn">Moja lokalizacja</button>
+    <button id="saveBtn">Pobierz mapę</button>
+  </div>
+
+  <div id="puzzleArea">
+    <div class="puzzle-container">
+      <h2>Oryginalna mapa</h2>
+      <div id="originalBoard"></div>
+    </div>
+
+    <div class="puzzle-container">
+      <h2>Wymieszane puzzle</h2>
+      <div id="mixedBoard"></div>
+    </div>
+
+    <div class="puzzle-container">
+      <h2>Układanie puzzli</h2>
+      <div id="targetBoard"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="lab3.js"></script>
+</body>
+</html>
