@@ -1,4 +1,4 @@
-const apiKey = "83bc4d5f35d667ca0477c78524395fe9";
+const apiKey = "#######################################";
 const btn = document.getElementById("btn");
 
 btn.onclick = () => {
